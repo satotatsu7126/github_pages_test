@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>研修用サンプルサイト</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ✅ Google Analytics 4 (GA4) -->
+  <!-- 測定IDを自分のものに変更してください（例：G-XXXXXXX） -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXX'); // ← ここを自分のIDに変更
+  </script>
+</head>
+
+<body>
+  <header>
+    <h1>Welcome to My Training Site</h1>
+    <p>GitHub Pages × GA4 計測テスト用サンプル</p>
+  </header>
+
+  <main>
+    <section class="content">
+      <h2>サイトの目的</h2>
+      <p>このページはGitHub Pagesでホスティングされたサンプルサイトです。</p>
+      <p>GA4を使ってページビューを計測しています。</p>
+    </section>
+
+    <section class="button-area">
+      <h2>イベント計測テスト</h2>
+      <button id="cta-button">クリックしてイベント送信</button>
+      <p id="result"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 My Training Project</p>
+  </footer>
+
+  <script>
+    // ✅ ボタンクリックをGA4イベントとして送信
+    document.getElementById("cta-button").addEventListener("click", () => {
+      gtag("event", "cta_click", { method: "sample_button" });
+      document.getElementById("result").textContent = "イベント送信完了！（GA4で確認できます）";
+    });
+  </script>
+</body>
+</html>
